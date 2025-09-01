@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="player">
+  <audio id="audio" src="./simple-acoustic-folk-138360.mp3"></audio>
+  <button id="playPause">Play</button>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</div>
+
+</body>
+<script>
+    const audio = document.getElementById('audio');
+const playPause = document.getElementById('playPause');
+const progressBar = document.getElementById('progressBar');
+
+playPause.addEventListener('click', () => {
+  if (audio.paused) {
+    audio.play();
+    playPause.textContent = 'Pause';
+  } else {
+    audio.pause();
+    playPause.textContent = 'Play';
+  }
+});
+
+audio.addEventListener('timeupdate', () => {
+  const progressPercent = (audio.currentTime / audio.duration) * 100;
+  progressBar.style.width = `${progressPercent}%`;
+});
+
+</script>
+</html>
+
